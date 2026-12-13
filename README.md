@@ -1,13 +1,13 @@
-# Interactive portfolio
+# Srimanihandan M · Interactive portfolio
 
-A single-page portfolio built with HTML, CSS and JavaScript. It presents projects, education and skills with section navigation and scroll-based animation.
+[Visit the portfolio](https://portfolio-ruddy-alpha-43yl45vjmm.vercel.app) or open [index.html](index.html) from a local copy. This static site uses HTML, CSS, inline SVG and JavaScript. All project links work without JavaScript.
 
-## Explore the interface
+## Explore a simulated lap
 
-Open [index.html](index.html) locally. Scroll between sections to see the progress bar and active navigation state. Reduce the window width to check the mobile navigation.
+Move the slider to match the track marker with a target speed and sector. The diagram uses the track points and speed rules from [the Formula Bharat simulator](https://github.com/Srimanihandan/Formula-Bharat/blob/main/src/utils/telemetrySimulator.ts). The readings illustrate the simulator's model.
 
-- [HTML](index.html) defines the sections, project cards and contact form.
-- [CSS](style.css) controls typography, layout and responsive styling.
-- [JavaScript](script.js) updates scroll progress and runs reveal animations, counters and skill bars.
+## Check the site
 
-The contact form demonstrates the interface only. Some project and social buttons are placeholders. See [my project index](https://github.com/Srimanihandan/Personal-Portfolio#selected-projects) for direct links to working repositories.
+[GitHub Actions](https://github.com/Srimanihandan/portfolio-/actions/workflows/verify.yml) serves the site locally and runs [browser tests](tests/browser.cjs). The tests cover keyboard and mobile navigation, internal links, project references, horizontal overflow and simulated lap boundaries. The page respects reduced motion preferences.
+
+To suggest a change, [open an issue](https://github.com/Srimanihandan/portfolio-/issues). Issues are public, so please leave out personal details.

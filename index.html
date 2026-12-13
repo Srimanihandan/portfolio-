@@ -1,546 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Srimanihandan M – CSE Student & Developer building exceptional digital experiences." />
-  <meta name="keywords" content="srimanihandan, cse student, web developer, portfolio, c, c++, html, css, javascript" />
-  <title>Srimanihandan M · CSE Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Srimanihandan M · Software projects</title>
+  <meta name="description" content="Explore Srimanihandan M’s software projects, from a simulated racing lap to a railway delay study. Browse the code and tests for each project.">
+  <meta name="theme-color" content="#0b1017">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-
-  <!-- LOADER -->
-  <div id="loader">
-    <div class="loader-inner">
-      <div class="loader-logo">S<span>.</span></div>
-      <div class="loader-bar"><div class="loader-fill"></div></div>
-    </div>
-  </div>
-
-  <!-- SCROLL PROGRESS -->
-  <div id="scroll-progress"><div id="scroll-fill"></div></div>
-
-  <!-- CURSOR -->
-  <div id="cursor"></div>
-  <div id="cursor-follower"></div>
-
-  <!-- NAVBAR -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="#hero" class="nav-logo">S<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
-      <a href="#contact" class="nav-cta">Hire Me</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#about" class="mob-link">About</a>
-      <a href="#projects" class="mob-link">Projects</a>
-      <a href="#experience" class="mob-link">Experience</a>
-      <a href="#skills" class="mob-link">Skills</a>
-      <a href="#contact" class="mob-link">Contact</a>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-bg">
-      <div class="hero-orb orb1"></div>
-      <div class="hero-orb orb2"></div>
-      <div class="hero-orb orb3"></div>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="container hero-layout">
-      <div class="hero-content">
-        <div class="hero-badge reveal-up">
-          <span class="badge-dot"></span>
-          Available for work
-        </div>
-        <h1 class="hero-title reveal-up" style="--d:.1s">
-          Building<br/>
-          <em>Digital</em><br/>
-          Experiences<span class="title-dot">.</span>
-        </h1>
-        <p class="hero-sub reveal-up" style="--d:.25s">
-          I'm <strong>Srimanihandan M</strong> — a B.E. CSE Student & Developer crafting seamless, scalable, and stunning web products using C, C++, HTML, CSS & JavaScript.
-        </p>
-        <div class="hero-actions reveal-up" style="--d:.35s">
-          <a href="#projects" class="btn btn-primary">View My Work <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
-          <a href="#contact" class="btn btn-ghost">Let's Talk</a>
-        </div>
-        <div class="hero-stats reveal-up" style="--d:.45s">
-          <div class="stat-item">
-            <span class="stat-num" data-target="30">0</span><span>+</span>
-            <p>Projects Done</p>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-num" data-target="3">0</span><span>+</span>
-            <p>Years Coding</p>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-num" data-target="15">0</span><span>+</span>
-            <p>Happy Clients</p>
-          </div>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="progress" aria-hidden="true"></div>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="mark" href="#main" aria-label="Back to start">SM<span>.</span></a>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
+      <div id="sections">
+        <a href="#projects">Work</a>
+        <a href="#notes">Notes</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/Srimanihandan">GitHub ↗</a>
       </div>
-      <div class="hero-visual reveal-right" style="--d:.2s">
-        <div class="hero-card-wrap">
-          <div class="hero-img-frame">
-            <div class="hero-avatar">
-              <div class="avatar-ring ring1"></div>
-              <div class="avatar-ring ring2"></div>
-              <div class="avatar-initials">SM</div>
-              <div class="avatar-glow"></div>
-            </div>
-          </div>
-          <div class="floating-badge fb1">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path fill="#a78bfa" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            React Expert
-          </div>
-          <div class="floating-badge fb2">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#34d399"/><path stroke="#34d399" stroke-width="2" d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-            Open to Collab
-          </div>
-          <div class="floating-badge fb3">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polyline stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="16 7 22 7 22 13"/></svg>
-            CSE Student
-          </div>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <p class="kicker">Computer science &amp; engineering &nbsp; / &nbsp; 2029</p>
+        <h1 id="intro">Srimanihandan M<span>.</span></h1>
+        <p class="lead">I build web apps that help people explore data, from the braking point on a simulated lap to the delay between two train stations.</p>
+        <a class="primary" href="#projects">Explore my work ↓</a>
+      </div>
+      <figure>
+        <figcaption><strong>Formula Bharat</strong><span>Simulated lap</span></figcaption>
+        <svg viewBox="0 25 450 190" role="img" aria-label="Simulated track with the current lap position highlighted">
+          <defs>
+            <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="0.9" fill="#394458"/>
+            </pattern>
+          </defs>
+          <rect width="450" height="190" y="25" fill="url(#grid)"/>
+          <polyline id="track" fill="none" stroke="#aac1dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+            points="50,180 120,180 220,180 300,180 380,170 420,130 390,80 320,70 240,80 180,100 150,140 200,150 260,130 290,110 250,165 170,170 100,150 60,110 40,60 30,120 40,160 50,180"/>
+          <path d="M50 171v18" stroke="#e0f1ff" stroke-width="3"/>
+          <circle id="halo" cx="412.5" cy="117.5" r="17" fill="#63e0c7" opacity=".22"/>
+          <circle id="marker" cx="412.5" cy="117.5" r="7" fill="#63e0c7" stroke="#0b1017" stroke-width="2"/>
+        </svg>
+        <div class="metrics">
+          <div>Lap position<strong id="position">25%</strong></div>
+          <div>Target speed<strong id="speed">122 km/h</strong></div>
+          <div>Sector<strong id="sector">01</strong></div>
         </div>
-      </div>
-    </div>
-    <div class="scroll-hint reveal-up" style="--d:.6s">
-      <span>scroll to explore</span>
-      <div class="scroll-line"><div class="scroll-dot"></div></div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">Who I Am</span>
-        <h2 class="section-title">About Me</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text reveal-up">
-          <p class="about-lead">I'm a Computer Science & Engineering student (B.E. CSE 2025–2029) with a passion for crafting exceptional digital products — from concept to deployment.</p>
-          <p class="about-body">My work spans restaurant web platforms, AI-powered crowd analysis systems, and college utility portals. I love building things with C, C++, HTML, CSS, and JavaScript — focusing on clean code and real-world impact.</p>
-          <p class="about-body">When I'm not coding, I'm exploring startup ideas, building side projects, or collaborating with peers on tech solutions for everyday problems.</p>
-          <div class="about-chips">
-            <span class="chip">🎓 B.E. CSE 2025–2029</span>
-            <span class="chip">⚡ Web Developer</span>
-            <span class="chip">🚀 Project Builder</span>
-            <span class="chip">🌏 Tamil Nadu, India</span>
-          </div>
-          <a href="#contact" class="btn btn-primary" style="margin-top:2rem">Get In Touch <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10"/></svg></a>
+        <div id="controls" hidden>
+          <label for="lap">Move along the lap</label>
+          <input type="range" id="lap" min="0" max="100" value="25">
         </div>
-        <div class="about-cards reveal-right">
-          <div class="abt-card glass-card">
-            <div class="abt-icon">🖥️</div>
-            <h4>Frontend Dev</h4>
-            <p>Pixel-perfect UIs with React, Tailwind, and modern animation libraries.</p>
-          </div>
-          <div class="abt-card glass-card">
-            <div class="abt-icon">🌐</div>
-            <h4>Web Development</h4>
-            <p>Responsive websites with clean HTML, CSS, and interactive JavaScript.</p>
-          </div>
-          <div class="abt-card glass-card">
-            <div class="abt-icon">⚙️</div>
-            <h4>C / C++ Programming</h4>
-            <p>Strong fundamentals in systems programming, algorithms, and data structures.</p>
-          </div>
-          <div class="abt-card glass-card">
-            <div class="abt-icon">🧠</div>
-            <h4>AI Projects</h4>
-            <p>Building intelligent applications like crowd analysis using AI techniques.</p>
-          </div>
-          <div class="abt-card glass-card">
-            <div class="abt-icon">📦</div>
-            <h4>Real-World Solutions</h4>
-            <p>From restaurant platforms to college portals — solving problems with code.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">My Work</span>
-        <h2 class="section-title">Featured Projects</h2>
-        <p class="section-sub">Hand-picked projects that showcase my range and depth.</p>
-      </div>
-      <div class="projects-grid">
-
-        <article class="project-card featured-card reveal-up glass-card">
-          <div class="proj-img proj-img-2">
-            <div class="proj-overlay">
-              <div class="proj-tech-stack">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-              </div>
-            </div>
-            <div class="proj-num">01</div>
-          </div>
-          <div class="proj-body">
-            <span class="proj-category">Web · Restaurant</span>
-            <h3>SK Farms Restaurant Website</h3>
-            <p>A fully responsive restaurant website for SK Farms featuring an online menu, table booking, and a clean modern UI designed for a great dining experience.</p>
-            <div class="proj-actions">
-              <a href="#" class="btn-sm btn-outline">Live Demo ↗</a>
-              <a href="#" class="btn-sm btn-ghost-sm">GitHub →</a>
-            </div>
+      </figure>
+    </section>
+    <section id="projects">
+      <h2>Selected projects<span>.</span></h2>
+      <div class="projects">
+        <article>
+          <p class="kicker">01 &nbsp; / &nbsp; Telemetry</p>
+          <h3><a href="https://github.com/Srimanihandan/Formula-Bharat">Formula Bharat</a></h3>
+          <p class="tech">React · TypeScript · Express</p>
+          <p>When a lap crosses a sector boundary, the track marker and timing panel need to agree. A regression test now checks that both use the same rounded position.</p>
+          <div class="links">
+            <a href="https://github.com/Srimanihandan/Formula-Bharat">Source code ↗</a>
+            <a href="https://github.com/Srimanihandan/Formula-Bharat/blob/main/tests/telemetry.test.mjs">Timing tests ↗</a>
+            <a href="https://github.com/Srimanihandan/Formula-Bharat/actions/workflows/verify.yml">Builds ↗</a>
           </div>
         </article>
-
-        <article class="project-card reveal-up glass-card" style="--d:.1s">
-          <div class="proj-img proj-img-1">
-            <div class="proj-overlay">
-              <div class="proj-tech-stack">
-                <span>AI</span><span>Python</span><span>JavaScript</span>
-              </div>
-            </div>
-            <div class="proj-num">02</div>
-          </div>
-          <div class="proj-body">
-            <span class="proj-category">AI · Computer Vision</span>
-            <h3>Crowd Analysis AI</h3>
-            <p>An AI-powered crowd analysis system that detects and monitors crowd density in real time, useful for safety and event management applications.</p>
-            <div class="proj-actions">
-              <a href="#" class="btn-sm btn-outline">Live Demo ↗</a>
-              <a href="#" class="btn-sm btn-ghost-sm">GitHub →</a>
-            </div>
+        <article>
+          <p class="kicker">02 &nbsp; / &nbsp; Machine learning</p>
+          <h3><a href="https://github.com/Srimanihandan/train">Train delay predictor</a></h3>
+          <p class="tech">Python · FastAPI · scikit-learn</p>
+          <p>Compare two models on simulated journeys. A separate study examines how delays change at consecutive stops across 42 train routes.</p>
+          <div class="links">
+            <a href="https://github.com/Srimanihandan/train">Source code ↗</a>
+            <a href="https://github.com/Srimanihandan/train/blob/main/docs/station-study.md">Station study ↗</a>
+            <a href="https://github.com/Srimanihandan/train/actions/workflows/verify.yml">Builds ↗</a>
           </div>
         </article>
-
-        <article class="project-card reveal-up glass-card" style="--d:.2s">
-          <div class="proj-img proj-img-3">
-            <div class="proj-overlay">
-              <div class="proj-tech-stack">
-                <span>HTML</span><span>CSS</span><span>JavaScript</span>
-              </div>
-            </div>
-            <div class="proj-num">03</div>
-          </div>
-          <div class="proj-body">
-            <span class="proj-category">Web · Utility</span>
-            <h3>College Complaint Portal</h3>
-            <p>A web-based complaint management portal for college students to submit, track, and resolve grievances — streamlining communication between students and administration.</p>
-            <div class="proj-actions">
-              <a href="#" class="btn-sm btn-outline">View Portal ↗</a>
-              <a href="#" class="btn-sm btn-ghost-sm">GitHub →</a>
-            </div>
+        <article>
+          <p class="kicker">03 &nbsp; / &nbsp; Commerce</p>
+          <h3><a href="https://github.com/Srimanihandan/Web-dev-P-1">FarmFresh Dairy</a></h3>
+          <p class="tech">React · TypeScript</p>
+          <p>Add an item twice and reload the cart. The storefront keeps the quantity and totals together, and a repeated payment event can only reduce inventory once.</p>
+          <div class="links">
+            <a href="https://github.com/Srimanihandan/Web-dev-P-1">Source code ↗</a>
+            <a href="https://github.com/Srimanihandan/Web-dev-P-1/blob/main/tests/store.test.mjs">Store tests ↗</a>
+            <a href="https://github.com/Srimanihandan/Web-dev-P-1/actions/workflows/verify.yml">Builds ↗</a>
           </div>
         </article>
-
+        <article>
+          <p class="kicker">04 &nbsp; / &nbsp; Publishing</p>
+          <h3><a href="https://github.com/Srimanihandan/Blog-Writer">Inkwell</a></h3>
+          <p class="tech">React · TypeScript</p>
+          <p>Publish two stories with the same title and each gets a distinct link. The editor also handles Tamil titles and treats pasted HTML as text.</p>
+          <div class="links">
+            <a href="https://github.com/Srimanihandan/Blog-Writer">Source code ↗</a>
+            <a href="https://github.com/Srimanihandan/Blog-Writer/blob/main/tests/publishing.test.mjs">Editor tests ↗</a>
+            <a href="https://github.com/Srimanihandan/Blog-Writer/actions/workflows/verify.yml">Builds ↗</a>
+          </div>
+        </article>
       </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">My Journey</span>
-        <h2 class="section-title">Experience & Education</h2>
+    </section>
+    <section id="notes">
+      <h2>Engineering notes<span>.</span></h2>
+      <a class="note" href="https://github.com/Srimanihandan/train/blob/main/docs/station-study.md">
+        <span>Rail data</span><strong>What can a station average tell us about the next stop?</strong><span>Read study ↗</span>
+      </a>
+      <a class="note" href="https://github.com/Srimanihandan/Formula-Bharat/blob/main/scripts/benchmark.mjs">
+        <span>Performance</span><strong>Timing 25,000 simulation steps without rendering the dashboard</strong><span>View benchmark ↗</span>
+      </a>
+    </section>
+    <section id="about">
+      <h2>About me<span>.</span></h2>
+      <p class="lead">I'm studying computer science and engineering in Tamil Nadu, graduating in 2029. I use TypeScript and React for interfaces, Python for data analysis and APIs, and GitHub Actions to run tests.</p>
+      <div class="links">
+        <a href="https://github.com/Srimanihandan">My GitHub profile ↗</a>
+        <a href="https://github.com/Srimanihandan/portfolio-/issues">Report a portfolio issue ↗</a>
       </div>
-      <div class="timeline">
-
-        <div class="tl-item reveal-up">
-          <div class="tl-dot"></div>
-          <div class="tl-line"></div>
-          <div class="tl-card glass-card">
-            <div class="tl-header">
-              <span class="tl-date">2025 – 2029</span>
-              <span class="tl-badge active">Active</span>
-            </div>
-            <h3>B.E. — Computer Science & Engineering</h3>
-            <p class="tl-company">Engineering College · Tamil Nadu</p>
-            <p class="tl-desc">Pursuing Computer Science & Engineering (2025–2029). Building real-world web projects, learning C, C++, HTML, CSS, and JavaScript. Passionate about AI applications and college tech solutions.</p>
-            <div class="tl-tags"><span>C</span><span>C++</span><span>HTML/CSS</span><span>JavaScript</span><span>AI</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal-up" style="--d:.1s">
-          <div class="tl-dot"></div>
-          <div class="tl-line"></div>
-          <div class="tl-card glass-card">
-            <div class="tl-header">
-              <span class="tl-date">2025</span>
-              <span class="tl-badge">Project</span>
-            </div>
-            <h3>SK Farms Restaurant Website</h3>
-            <p class="tl-company">Personal Project · Web Development</p>
-            <p class="tl-desc">Designed and developed a fully responsive restaurant website for SK Farms with online menu display, table booking functionality, and a modern, clean user interface.</p>
-            <div class="tl-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal-up" style="--d:.2s">
-          <div class="tl-dot"></div>
-          <div class="tl-line"></div>
-          <div class="tl-card glass-card">
-            <div class="tl-header">
-              <span class="tl-date">2025</span>
-              <span class="tl-badge">AI Project</span>
-            </div>
-            <h3>Crowd Analysis AI</h3>
-            <p class="tl-company">Personal Project · AI & Computer Vision</p>
-            <p class="tl-desc">Built an AI-powered crowd analysis system capable of detecting and estimating crowd density in real time — applicable to public safety and large-scale event management.</p>
-            <div class="tl-tags"><span>AI</span><span>Python</span><span>JavaScript</span></div>
-          </div>
-        </div>
-
-        <div class="tl-item reveal-up" style="--d:.3s">
-          <div class="tl-dot"></div>
-          <div class="tl-card glass-card">
-            <div class="tl-header">
-              <span class="tl-date">2025</span>
-              <span class="tl-badge">Web</span>
-            </div>
-            <h3>College Complaint Portal</h3>
-            <p class="tl-company">Personal Project · Web Utility</p>
-            <p class="tl-desc">Created a web portal enabling students to submit and track complaints digitally, replacing manual processes and improving resolution transparency within the college administration.</p>
-            <div class="tl-tags"><span>HTML/CSS</span><span>JavaScript</span></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">What I Know</span>
-        <h2 class="section-title">Skills & Technologies</h2>
-      </div>
-      <div class="skills-layout">
-        <div class="skills-bars reveal-up">
-          <h3 class="skills-group-title">Proficiency</h3>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header"><span>C Programming</span><span class="skill-pct">85%</span></div>
-            <div class="skill-track"><div class="skill-fill" data-w="85"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header"><span>C++ Programming</span><span class="skill-pct">80%</span></div>
-            <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header"><span>HTML & CSS</span><span class="skill-pct">90%</span></div>
-            <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header"><span>JavaScript</span><span class="skill-pct">78%</span></div>
-            <div class="skill-track"><div class="skill-fill" data-w="78"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header"><span>AI / Computer Vision</span><span class="skill-pct">65%</span></div>
-            <div class="skill-track"><div class="skill-fill" data-w="65"></div></div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header"><span>Problem Solving / DSA</span><span class="skill-pct">75%</span></div>
-            <div class="skill-track"><div class="skill-fill" data-w="75"></div></div>
-          </div>
-        </div>
-        <div class="skills-icons reveal-right">
-          <h3 class="skills-group-title">Tech Stack</h3>
-          <div class="tech-grid">
-            <div class="tech-pill">⚙️ C</div>
-            <div class="tech-pill">🔷 C++</div>
-            <div class="tech-pill">🌐 HTML</div>
-            <div class="tech-pill">🎨 CSS</div>
-            <div class="tech-pill">🟨 JavaScript</div>
-            <div class="tech-pill">🧠 AI / CV</div>
-            <div class="tech-pill">🔧 Git / GitHub</div>
-            <div class="tech-pill">🖥️ Web Dev</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS / TESTIMONIALS -->
-  <section id="stats">
-    <div class="container">
-      <div class="stats-row">
-        <div class="stat-card glass-card reveal-up">
-          <span class="stat-big counter" data-target="30">0</span><span class="stat-plus">+</span>
-          <p>Projects Completed</p>
-        </div>
-        <div class="stat-card glass-card reveal-up" style="--d:.1s">
-          <span class="stat-big counter" data-target="3">0</span><span class="stat-plus">+</span>
-          <p>Years of Experience</p>
-        </div>
-        <div class="stat-card glass-card reveal-up" style="--d:.2s">
-          <span class="stat-big counter" data-target="15">0</span><span class="stat-plus">+</span>
-          <p>Happy Clients</p>
-        </div>
-        <div class="stat-card glass-card reveal-up" style="--d:.3s">
-          <span class="stat-big counter" data-target="10">0</span><span class="stat-plus">k+</span>
-          <p>Lines of Code</p>
-        </div>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testi-card glass-card reveal-up">
-          <div class="testi-stars">★★★★★</div>
-          <p>"Sriman delivered a flawless restaurant website with payment integration ahead of schedule. His attention to detail is exceptional."</p>
-          <div class="testi-author">
-            <div class="testi-avatar">RK</div>
-            <div><strong>Raj Kumar</strong><br/><small>Restaurant Owner, Chennai</small></div>
-          </div>
-        </div>
-        <div class="testi-card glass-card reveal-up" style="--d:.15s">
-          <div class="testi-stars">★★★★★</div>
-          <p>"The placement tracker he built saved hours of our preparation time. Brilliantly structured with every feature we needed."</p>
-          <div class="testi-author">
-            <div class="testi-avatar">AP</div>
-            <div><strong>Ananya Priya</strong><br/><small>CSE Student, Peer</small></div>
-          </div>
-        </div>
-        <div class="testi-card glass-card reveal-up" style="--d:.3s">
-          <div class="testi-stars">★★★★★</div>
-          <p>"His code quality and documentation are top-tier. The BPI report generator he built handles edge cases we hadn't even thought of."</p>
-          <div class="testi-author">
-            <div class="testi-avatar">VS</div>
-            <div><strong>Vikram S.</strong><br/><small>Faculty, Engineering College</small></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header reveal-up">
-        <span class="section-tag">Get In Touch</span>
-        <h2 class="section-title">Let's Build Something<br/>Great Together</h2>
-        <p class="section-sub">I'm open to freelance projects, collaborations, and internship opportunities.</p>
-      </div>
-      <div class="contact-layout">
-        <div class="contact-info reveal-up">
-          <div class="contact-item glass-card">
-            <div class="contact-icon">📍</div>
-            <div>
-              <strong>Location</strong>
-              <p>Perundurai, Tamil Nadu, India</p>
-            </div>
-          </div>
-          <div class="contact-item glass-card">
-            <div class="contact-icon">📞</div>
-            <div>
-              <strong>Phone</strong>
-              <p>+91 8072500559</p>
-            </div>
-          </div>
-          <div class="contact-item glass-card">
-            <div class="contact-icon">✉️</div>
-            <div>
-              <strong>Email</strong>
-              <p>sriman@developer.dev</p>
-            </div>
-          </div>
-          <div class="contact-item glass-card">
-            <div class="contact-icon">⚡</div>
-            <div>
-              <strong>Status</strong>
-              <p>Available for freelance & internship</p>
-            </div>
-          </div>
-          <div class="social-links">
-            <a href="#" class="social-btn" aria-label="GitHub">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a href="#" class="social-btn" aria-label="LinkedIn">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-            <a href="#" class="social-btn" aria-label="Twitter">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a href="#" class="social-btn" aria-label="Email">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-            </a>
-          </div>
-        </div>
-        <form class="contact-form glass-card reveal-right" id="contactForm">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="Alex Johnson" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="alex@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" placeholder="Project Collaboration" />
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or idea..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full">
-            Send Message
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"/></svg>
-          </button>
-          <div class="form-success" id="formSuccess">✅ Message sent! I'll get back to you soon.</div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer id="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a href="#hero" class="nav-logo">S<span>.</span></a>
-          <p>Building exceptional digital experiences, one commit at a time.</p>
-        </div>
-        <div class="footer-links">
-          <h5>Navigation</h5>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div class="footer-links">
-          <h5>Connect</h5>
-          <a href="#">GitHub</a>
-          <a href="#">LinkedIn</a>
-          <a href="#">Twitter / X</a>
-          <a href="#">Email</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2025 Srimanihandan M. Designed & Built with ❤️ in Tamil Nadu.</p>
-        <p class="footer-code"><span class="mono">&lt;code&gt;</span> with passion <span class="mono">&lt;/code&gt;</span></p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- BACK TO TOP -->
-  <button id="backToTop" aria-label="Back to top">
-    <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 15l-6-6-6 6"/></svg>
-  </button>
-
-  <script src="script.js"></script>
+    </section>
+  </main>
+  <footer class="wrap"><span>Srimanihandan M</span><a href="#main">Back to top ↑</a></footer>
 </body>
 </html>
